@@ -1,0 +1,578 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>受変電設備・学習ポータル | 新人技術者のための完全ガイド</title>
+    <meta name="description" content="受変電設備の基礎から2026年法規改正まで。新人技術者が現場で使える知識を関西弁で分かりやすく解説。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary-bg: #0a0e17;
+            --secondary-bg: #12192a;
+            --panel-bg: #1a2338;
+            --card-bg: #242f47;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #334155;
+            --glow-blue: rgba(59, 130, 246, 0.4);
+            --glow-cyan: rgba(6, 182, 212, 0.4);
+            --gradient-primary: linear-gradient(135deg, #3b82f6, #06b6d4);
+            --gradient-warning: linear-gradient(135deg, #f59e0b, #ef4444);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Noto Sans JP", sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("images/hero.png") center/cover no-repeat;
+            opacity: 0.15;
+            filter: blur(2px);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, var(--primary-bg) 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--gradient-warning);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-feature span {
+            font-size: 1.2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 30px var(--glow-blue);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px var(--glow-cyan);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--accent-cyan);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-bg);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--text-muted);
+        }
+
+        /* ===== Equipment Grid Section ===== */
+        .equipment-section {
+            padding: 6rem 2rem;
+            background: var(--secondary-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .equipment-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.15);
+        }
+
+        .equipment-card.has-warning::before {
+            content: "2026";
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient-warning);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .card-image {
+            height: 180px;
+            background: linear-gradient(180deg, var(--panel-bg) 0%, var(--card-bg) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+
+        .equipment-card:hover .card-image img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== 2026 Alert Section ===== */
+        .alert-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.1));
+            border-top: 1px solid rgba(245, 158, 11, 0.3);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .alert-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .alert-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-content h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--accent-orange);
+            margin-bottom: 1rem;
+        }
+
+        .alert-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .alert-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .alert-list li {
+            background: rgba(245, 158, 11, 0.15);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            font-size: 0.95rem;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            padding: 3rem 2rem;
+            background: var(--primary-bg);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1.5rem;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">⚡ 2026年法規改正対応</div>
+            <h1>受変電設備<br>学習ポータル</h1>
+            <p class="hero-subtitle">新人技術者のための完全ガイド<br>〜現場で使える知識を、関西弁で分かりやすく〜</p>
+            
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <span>📍</span> 現場での実体
+                </div>
+                <div class="hero-feature">
+                    <span>🧠</span> システム設計思想
+                </div>
+                <div class="hero-feature">
+                    <span>📜</span> 法規エビデンス
+                </div>
+                <div class="hero-feature">
+                    <span>⚠️</span> 2026年注意点
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="dashboard.html" class="btn btn-primary">
+                    🎯 学習を始める
+                </a>
+                <a href="#equipment" class="btn btn-secondary">
+                    📋 機器一覧を見る
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Equipment Grid Section -->
+    <section class="equipment-section" id="equipment">
+        <div class="section-header">
+            <h2>受変電設備 機器一覧</h2>
+            <p>単線結線図に登場する主要機器。クリックして詳細を確認しよう。</p>
+        </div>
+
+        <div class="equipment-grid">
+            <!-- PAS/UGS -->
+            <div class="equipment-card has-warning" onclick="location.href='dashboard.html#pas_ugs'">
+                <div class="card-image">
+                    <img src="images/pas.png" alt="PAS 高圧気中負荷開閉器">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">区分開閉器</div>
+                    <h3 class="card-title">PAS / UGS</h3>
+                    <p class="card-subtitle">高圧気中負荷開閉器 / 地中線用負荷開閉器</p>
+                    <p class="card-description">「責任の境界線」を守る番人。波及事故を防ぐ最初の砦や。</p>
+                </div>
+            </div>
+
+            <!-- VCT -->
+            <div class="equipment-card" onclick="location.href='dashboard.html#vct'">
+                <div class="card-image">
+                    <img src="images/vct.png" alt="VCT 計器用変成器">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">取引用計測器</div>
+                    <h3 class="card-title">VCT</h3>
+                    <p class="card-subtitle">電力需給用計器用変成器</p>
+                    <p class="card-description">電力会社の封印がされた「聖域」。絶対に開けたらあかんで。</p>
+                </div>
+            </div>
+
+            <!-- VCB -->
+            <div class="equipment-card has-warning" onclick="location.href='dashboard.html#vcb'">
+                <div class="card-image">
+                    <img src="images/vcb.png" alt="VCB 真空遮断器">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">システムの司令塔</div>
+                    <h3 class="card-title">VCB</h3>
+                    <p class="card-subtitle">真空遮断器</p>
+                    <p class="card-description">過電流も地絡も全て遮断できる最強のスイッチ。仕事が早いやつや。</p>
+                </div>
+            </div>
+
+            <!-- TR -->
+            <div class="equipment-card has-warning" onclick="location.href='dashboard.html#tr'">
+                <div class="card-image">
+                    <img src="images/tr.png" alt="TR 変圧器">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">システムの心臓</div>
+                    <h3 class="card-title">TR</h3>
+                    <p class="card-subtitle">変圧器（トップランナー対応必須）</p>
+                    <p class="card-description">6,600Vを100V/200Vに変換。2026年は「デカくて重い」新基準に注意！</p>
+                </div>
+            </div>
+
+            <!-- SC/SR -->
+            <div class="equipment-card" onclick="location.href='dashboard.html#sc_sr'">
+                <div class="card-image">
+                    <img src="images/sc_sr.png" alt="SC/SR コンデンサ">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">力率改善と質</div>
+                    <h3 class="card-title">SC / SR</h3>
+                    <p class="card-subtitle">高圧進相コンデンサ / 直列リアクトル</p>
+                    <p class="card-description">力率改善で電気代ダウン。SRなしでSCだけは危険！セット運用が基本や。</p>
+                </div>
+            </div>
+
+            <!-- LA -->
+            <div class="equipment-card" onclick="location.href='dashboard.html#la'">
+                <div class="card-image">
+                    <img src="images/la.png" alt="LA 避雷器">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">雷の用心棒</div>
+                    <h3 class="card-title">LA</h3>
+                    <p class="card-subtitle">避雷器</p>
+                    <p class="card-description">雷サージから設備を守る。自分を犠牲にしてでもシステムを守る漢気のあるやつ。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2026 Alert Section -->
+    <section class="alert-section">
+        <div class="alert-content">
+            <div class="alert-icon">⚠️</div>
+            <h2>2026年 法規改正ポイント</h2>
+            <p>新人君、2026年は大きな変化の年や。この3つは絶対覚えとき！</p>
+            
+            <ul class="alert-list">
+                <li>🏭 <strong>トップランナー変圧器</strong> - 第三次判断基準適用</li>
+                <li>🔍 <strong>石綿事前調査</strong> - 工作物解体・改修時に義務化</li>
+                <li>📏 <strong>スペース確保</strong> - 新基準変圧器は「デカくて重い」</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">⚡ 受変電設備・学習ポータル</div>
+        <p>&copy; 2026 新人技術者向け教育コンテンツ | 「静かなるシステム構築者」への第一歩</p>
+    </footer>
+</body>
+</html>
